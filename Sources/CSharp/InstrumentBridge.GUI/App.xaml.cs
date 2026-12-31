@@ -9,6 +9,13 @@ namespace InstrumentBridge.GUI
     /// </summary>
     public partial class App : Application
     {
+        public static SimSpecRuntime Runtime { get; } = SimSpecRuntime.GetInstance();
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            SimSpecRuntime.Shutdown();
+            base.OnExit(e);
+        }
     }
 
 }

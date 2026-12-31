@@ -23,6 +23,7 @@ your app
 | `Simulations/C++` | `SimSpec.dll` source and Visual Studio solution |
 | `Sources/CSharp/InstrumentBridge` | C# runtime |
 | `Sources/CSharp/InstrumentBridge.Console` | Console sample |
+| `Sources/CSharp/InstrumentBridge.GUI` | WPF demo with a live spectrum and CSV export |
 | `Sources/CSharp/InstrumentBridge.Tests` | xUnit tests, run against the real DLL |
 
 ## Build and run
@@ -37,10 +38,11 @@ $msbuild = & $vswhere -latest -find MSBuild\**\Bin\MSBuild.exe | Select-Object -
 & $msbuild "Simulations\C++\os-support\SimSpec\SimSpec.sln" /p:Configuration=Release /p:Platform=x64
 ```
 
-Then run the sample and the tests:
+Then run the console sample, the WPF demo and the tests:
 
 ```powershell
 dotnet run --project Sources\CSharp\InstrumentBridge.Console -c Release
+dotnet run --project Sources\CSharp\InstrumentBridge.GUI -c Release
 dotnet test Sources\CSharp\InstrumentBridge.sln -c Release
 ```
 
@@ -101,8 +103,6 @@ Presets: `Clean`, `LowLight`, `Saturated`, and `Flaky`, which adds random busy, 
 
 **Not implemented**
 
-- UI or plots
-- Export of spectra to file
 - More than one device per process
 - Absorbance, transmittance and reflectance measurements
 - Detector nonlinearity and its correction

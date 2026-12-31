@@ -1,0 +1,243 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        ═══════════════════════════════════════
+        Flush Button
+        ═══════════════════════════════════════
+    -->
+    <Style x:Key="Button.Flush" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Window.Brush.Background}" />
+        <Setter Property="Foreground" Value="{DynamicResource Window.Brush.Foregound}" />
+        <Setter Property="Padding" Value="15,5" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Window.Brush.Border}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.Hover}" />
+                        </Trigger>
+                        <!--
+                            Pressed uses the selection tint (not solid Brush.Primary): icons
+                            (Theme.Brush.Icon) cannot follow Foreground, so they need a
+                            light-tint background to stay readable in both themes.
+                        -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.Selected}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.SelectedForeground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.DisabledFg}" />
+                            <Setter Property="Cursor" Value="No" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════
+        Secondary Button
+        ═══════════════════════════════════════
+    -->
+    <Style
+        x:Key="Button.Secondary"
+        BasedOn="{StaticResource Button.Flush}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Theme.Brush.ButtonSecondaryBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.ButtonSecondaryFg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Brush.ButtonSecondaryBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.ButtonSecondaryHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.ButtonSecondaryBorder}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.ButtonSecondaryFg}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                            <Setter Property="Cursor" Value="No" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════
+        Light Button
+        ═══════════════════════════════════════
+    -->
+    <Style
+        x:Key="Button.Light"
+        BasedOn="{StaticResource Button.Flush}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Theme.Brush.Surface}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Brush.Primary}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.White}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.DisabledFg}" />
+                            <Setter Property="Cursor" Value="No" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════
+        Primary Button
+        ═══════════════════════════════════════
+    -->
+    <Style
+        x:Key="Button.Primary"
+        BasedOn="{StaticResource Button.Flush}"
+        TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Brush.White}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Blue}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Brush.Blue100}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Brush.Blue100}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.Gray100}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Brush.PrimaryPressed}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Brush.PrimaryPressed}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.Gray400}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.DisabledFg}" />
+                            <Setter Property="Cursor" Value="No" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════
+        Danger Button
+        ═══════════════════════════════════════
+    -->
+    <Style
+        x:Key="Button.Danger"
+        BasedOn="{StaticResource Button.Flush}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Brush.Danger}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Danger}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.White}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Brush.Red}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Brush.Danger}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Brush.Gray900}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Brush.Gray900}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.White}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Theme.Brush.DisabledBg}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Theme.Brush.DisabledFg}" />
+                            <Setter Property="Cursor" Value="No" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

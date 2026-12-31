@@ -1,0 +1,139 @@
+<UserControl
+    x:Class="InstrumentBridge.Extensions.ChartToolBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    MinWidth="300"
+    FontSize="18">
+    <Border BorderBrush="{DynamicResource Theme.Brush.Border}" BorderThickness="0,0,0,1">
+        <DockPanel>
+            <TextBlock
+                x:Name="lbCopied"
+                Margin="8,0"
+                VerticalAlignment="Center"
+                DockPanel.Dock="Right"
+                Foreground="SeaGreen"
+                Text="Copied!"
+                Visibility="Collapsed" />
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="1"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btZoomOut_Click"
+                    Content="&#xE73F;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Zoom out to maximum" />
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btZoomIn_Click"
+                    Content="&#xE740;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Scale graph to fill window" />
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1,1,30,1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btZoomHeight_Click"
+                    Content="&#xE8CB;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Scale graph height to fill window" />
+                <ToggleButton
+                    x:Name="ckZoomFree"
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Checked="ckZoomFree_Checked"
+                    Content="&#xE721;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource ToggleButton.Flush}"
+                    ToolTip="Zoom to manual selection"
+                    Unchecked="ckZoomFree_Unchecked" />
+                <ToggleButton
+                    x:Name="ckZoomIn"
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Checked="ckZoomIn_Checked"
+                    Content="&#xE8A3;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource ToggleButton.Flush}"
+                    ToolTip="Zoom in to selection"
+                    Unchecked="ckZoomIn_Unchecked" />
+                <ToggleButton
+                    x:Name="ckZoomOut"
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Checked="ckZoomOut_Checked"
+                    Content="&#xE71F;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource ToggleButton.Flush}"
+                    ToolTip="Zoom out from selection"
+                    Unchecked="ckZoomOut_Unchecked" />
+                <ToggleButton
+                    x:Name="ckZoomMove"
+                    Width="36"
+                    Height="36"
+                    Margin="1,1,30,1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Checked="ckZoomMove_Checked"
+                    Content="&#xE815;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource ToggleButton.Flush}"
+                    ToolTip="Toggle graph panning mode"
+                    Unchecked="ckZoomMove_Unchecked" />
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btCapture_Click"
+                    Content="&#xE722;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Convert active spectrum to overlay" />
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btRemoveCapture_Click"
+                    Content="&#xE74D;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Delete overlay spectrum" />
+                <Button
+                    Width="36"
+                    Height="36"
+                    Margin="1"
+                    Padding="3"
+                    Background="{DynamicResource Theme.Brush.Surface}"
+                    Click="btCopy_Click"
+                    Content="&#xE8C8;"
+                    FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource Button.Flush}"
+                    ToolTip="Copy data to clipboard" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,137 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        ═══════════════════════════════════════
+        LIGHT THEME — color tokens only.
+        Styles live in Themes/Controls.xaml and must reference
+        these keys with DynamicResource so a theme switch updates them.
+        Dark.xaml must define exactly the same keys.
+        ═══════════════════════════════════════
+    -->
+
+    <!--  ScrollBar  -->
+    <SolidColorBrush x:Key="ScrollBar.Brush.Track" Color="#E9ECEF" />
+    <SolidColorBrush x:Key="ScrollBar.Brush.Thumb" Color="#ADB5BD" />
+    <SolidColorBrush x:Key="ScrollBar.Brush.ThumbHover" Color="#6C757D" />
+    <SolidColorBrush x:Key="ScrollBar.Brush.ThumbDrag" Color="#007ACC" />
+
+    <!--  Window  -->
+    <Color x:Key="Window.Color.TitleBar">#007ACC</Color>
+    <Color x:Key="Window.Color.Border">#ADB5BD</Color>
+    <Color x:Key="Window.Color.Background">#F8F9FA</Color>
+    <Color x:Key="Window.Color.Foregound">#212529</Color>
+
+    <SolidColorBrush x:Key="Window.Brush.TitleBar" Color="{StaticResource Window.Color.TitleBar}" />
+    <SolidColorBrush x:Key="Window.Brush.Border" Color="{StaticResource Window.Color.Border}" />
+    <SolidColorBrush x:Key="Window.Brush.Background" Color="{StaticResource Window.Color.Background}" />
+    <SolidColorBrush x:Key="Window.Brush.Foregound" Color="{StaticResource Window.Color.Foregound}" />
+
+    <!--  Dock layout semantic colors  -->
+    <Color x:Key="DockTheme.Color.Surface">#FFFFFF</Color>
+    <Color x:Key="DockTheme.Color.SurfaceAlt">#F8F9FA</Color>
+    <Color x:Key="DockTheme.Color.Border">#E0E0E0</Color>
+    <Color x:Key="DockTheme.Color.Foreground">#212529</Color>
+    <Color x:Key="DockTheme.Color.Muted">#888888</Color>
+    <Color x:Key="DockTheme.Color.Hover">#E8E8E8</Color>
+    <Color x:Key="DockTheme.Color.Selected">#CCE4F7</Color>
+    <Color x:Key="DockTheme.Color.Accent">#007ACC</Color>
+    <Color x:Key="DockTheme.Color.Danger">#E81123</Color>
+
+    <!--  Theme surface brushes  -->
+    <SolidColorBrush x:Key="Theme.Brush.Surface" Color="{StaticResource DockTheme.Color.Surface}" />
+    <SolidColorBrush x:Key="Theme.Brush.SurfaceAlt" Color="{StaticResource DockTheme.Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Theme.Brush.Border" Color="{StaticResource DockTheme.Color.Border}" />
+    <SolidColorBrush x:Key="Theme.Brush.Foreground" Color="{StaticResource DockTheme.Color.Foreground}" />
+    <SolidColorBrush x:Key="Theme.Brush.Muted" Color="{StaticResource DockTheme.Color.Muted}" />
+    <SolidColorBrush x:Key="Theme.Brush.Hover" Color="{StaticResource DockTheme.Color.Hover}" />
+    <SolidColorBrush x:Key="Theme.Brush.Selected" Color="{StaticResource DockTheme.Color.Selected}" />
+    <SolidColorBrush x:Key="Theme.Brush.Accent" Color="{StaticResource DockTheme.Color.Accent}" />
+    <SolidColorBrush x:Key="Theme.Brush.Danger" Color="{StaticResource DockTheme.Color.Danger}" />
+
+    <!--  Primary hover/pressed variants  -->
+    <SolidColorBrush
+        x:Key="Brush.PrimaryHoverOpa35"
+        Opacity="0.35"
+        Color="#025F9E" />
+    <SolidColorBrush
+        x:Key="Brush.PrimaryHoverOpa70"
+        Opacity="0.7"
+        Color="#025F9E" />
+    <SolidColorBrush x:Key="Brush.PrimaryHover" Color="#269BEB" />
+    <SolidColorBrush x:Key="Brush.PrimaryPressed" Color="#025F9E" />
+
+    <!--  Button.Secondary  -->
+    <SolidColorBrush x:Key="Theme.Brush.ButtonSecondaryBg" Color="#E9ECEF" />
+    <SolidColorBrush x:Key="Theme.Brush.ButtonSecondaryHover" Color="#D3D8DD" />
+    <SolidColorBrush x:Key="Theme.Brush.ButtonSecondaryFg" Color="#212529" />
+    <SolidColorBrush x:Key="Theme.Brush.ButtonSecondaryBorder" Color="#ADB5BD" />
+
+    <!--  Title bar (blue bar in Light)  -->
+    <SolidColorBrush x:Key="Theme.Brush.TitleBarForeground" Color="#F8F9FA" />
+    <SolidColorBrush x:Key="Theme.Brush.TitleBarHover" Color="#269BEB" />
+    <SolidColorBrush x:Key="Theme.Brush.TitleBarActive" Color="#025F9E" />
+    <SolidColorBrush x:Key="Theme.Brush.TitleBarDefaultHover" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Brush.TitleBarDefaultHoverFg" Color="#007ACC" />
+
+    <!--  Generic control states  -->
+    <SolidColorBrush x:Key="Theme.Brush.ControlBg" Color="#DEE2E6" />
+    <SolidColorBrush x:Key="Theme.Brush.ControlHoverBg" Color="#CED4DA" />
+    <SolidColorBrush x:Key="Theme.Brush.ForegroundStrong" Color="#000000" />
+    <SolidColorBrush x:Key="Theme.Brush.DisabledBg" Color="#DEE2E6" />
+    <SolidColorBrush x:Key="Theme.Brush.DisabledFg" Color="#ADB5BD" />
+    <SolidColorBrush x:Key="Theme.Brush.InputHoverBorder" Color="#ADB5BD" />
+    <SolidColorBrush x:Key="Theme.Brush.SelectedForeground" Color="#007ACC" />
+    <SolidColorBrush x:Key="Theme.Brush.ErrorBorder" Color="#FFCDD2" />
+
+    <!--  TabItemBottom  -->
+    <SolidColorBrush x:Key="Theme.Brush.TabBottomBg" Color="#E9ECEF" />
+    <SolidColorBrush x:Key="Theme.Brush.TabBottomHover" Color="#F8F9FA" />
+    <SolidColorBrush x:Key="Theme.Brush.TabBottomSelected" Color="#F8F9FA" />
+
+    <!--  Icons (Themes/Icons.xaml): default stroke/fill, inactive (Off) and translucent area fill  -->
+    <SolidColorBrush x:Key="Theme.Brush.Icon" Color="#003380" />
+    <SolidColorBrush x:Key="Theme.Brush.IconOff" Color="#8A94A3" />
+    <SolidColorBrush x:Key="Theme.Brush.IconFill" Color="#40003380" />
+
+    <!--  Measure icons: Dark = light source off (dim), Reference = light on (warm)  -->
+    <SolidColorBrush x:Key="Theme.Brush.IconDark" Color="#495057" />
+    <SolidColorBrush x:Key="Theme.Brush.IconReference" Color="#F0B000" />
+
+    <!--  ToggleButton.Switch  -->
+    <SolidColorBrush x:Key="Theme.Brush.SwitchOff" Color="#CCCCCC" />
+    <SolidColorBrush x:Key="Theme.Brush.SwitchBorder" Color="#AAAAAA" />
+    <SolidColorBrush x:Key="Theme.Brush.SwitchThumb" Color="#FFFFFF" />
+
+    <!--  Misc  -->
+    <VisualBrush
+        x:Key="DotFillBrush"
+        TileMode="Tile"
+        Viewbox="0,0,5,10"
+        ViewboxUnits="Absolute"
+        Viewport="0,0,5,10"
+        ViewportUnits="Absolute">
+        <VisualBrush.Visual>
+            <Canvas Width="9" Height="9">
+                <Ellipse
+                    Canvas.Left="0"
+                    Canvas.Top="0"
+                    Width="1"
+                    Height="1"
+                    Fill="#212529" />
+                <Ellipse
+                    Canvas.Left="3"
+                    Canvas.Top="3"
+                    Width="1"
+                    Height="1"
+                    Fill="#212529" />
+                <Ellipse
+                    Canvas.Left="0"
+                    Canvas.Top="6"
+                    Width="1"
+                    Height="1"
+                    Fill="#212529" />
+            </Canvas>
+        </VisualBrush.Visual>
+    </VisualBrush>
+
+</ResourceDictionary>

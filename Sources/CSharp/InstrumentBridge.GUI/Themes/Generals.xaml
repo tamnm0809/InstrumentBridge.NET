@@ -1,0 +1,242 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        ═══════════════════════════════════════
+        ScrollBar — Global Style
+        ═══════════════════════════════════════
+    -->
+
+    <!--  ── Thumb template (shared by both orientations) ──  -->
+    <ControlTemplate x:Key="ScrollBar.ThumbTemplate" TargetType="{x:Type Thumb}">
+        <Border
+            x:Name="ThumbBorder"
+            Background="{DynamicResource ScrollBar.Brush.Thumb}"
+            CornerRadius="3" />
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource ScrollBar.Brush.ThumbHover}" />
+            </Trigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource ScrollBar.Brush.ThumbDrag}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--  ── RepeatButton: invisible line-step buttons (no arrow UI) ──  -->
+    <ControlTemplate x:Key="ScrollBar.LineButtonTemplate" TargetType="{x:Type RepeatButton}">
+        <Border Background="Transparent" />
+    </ControlTemplate>
+
+    <!--  ── RepeatButton: page-step (click on track area) ──  -->
+    <ControlTemplate x:Key="ScrollBar.PageButtonTemplate" TargetType="{x:Type RepeatButton}">
+        <Border Background="Transparent" />
+    </ControlTemplate>
+
+    <!--
+        ══════════════════════════════════════════════════════
+        Vertical ScrollBar
+        ══════════════════════════════════════════════════════
+    -->
+    <ControlTemplate x:Key="ScrollBar.VerticalTemplate" TargetType="{x:Type ScrollBar}">
+        <Grid x:Name="Root">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  line-up button  (hidden)  -->
+                <RowDefinition Height="*" />
+                <!--  track  -->
+                <RowDefinition Height="Auto" />
+                <!--  line-down button (hidden)  -->
+            </Grid.RowDefinitions>
+
+            <!--  Line-up (hidden)  -->
+            <RepeatButton
+                Grid.Row="0"
+                Height="0"
+                Command="ScrollBar.LineUpCommand"
+                Template="{StaticResource ScrollBar.LineButtonTemplate}" />
+
+            <!--  Track  -->
+            <Border
+                Grid.Row="1"
+                Background="{DynamicResource ScrollBar.Brush.Track}"
+                CornerRadius="3">
+                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                    <Track.DecreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageUpCommand" Template="{StaticResource ScrollBar.PageButtonTemplate}" />
+                    </Track.DecreaseRepeatButton>
+                    <Track.Thumb>
+                        <Thumb
+                            MinHeight="24"
+                            Margin="2,0"
+                            Template="{StaticResource ScrollBar.ThumbTemplate}" />
+                    </Track.Thumb>
+                    <Track.IncreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageDownCommand" Template="{StaticResource ScrollBar.PageButtonTemplate}" />
+                    </Track.IncreaseRepeatButton>
+                </Track>
+            </Border>
+
+            <!--  Line-down (hidden)  -->
+            <RepeatButton
+                Grid.Row="2"
+                Height="0"
+                Command="ScrollBar.LineDownCommand"
+                Template="{StaticResource ScrollBar.LineButtonTemplate}" />
+        </Grid>
+    </ControlTemplate>
+
+    <!--
+        ══════════════════════════════════════════════════════
+        Horizontal ScrollBar
+        ══════════════════════════════════════════════════════
+    -->
+    <ControlTemplate x:Key="ScrollBar.HorizontalTemplate" TargetType="{x:Type ScrollBar}">
+        <Grid x:Name="Root">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <!--  line-left button  (hidden)  -->
+                <ColumnDefinition Width="*" />
+                <!--  track  -->
+                <ColumnDefinition Width="Auto" />
+                <!--  line-right button  (hidden)  -->
+            </Grid.ColumnDefinitions>
+
+            <!--  Line-left (hidden)  -->
+            <RepeatButton
+                Grid.Column="0"
+                Width="0"
+                Command="ScrollBar.LineLeftCommand"
+                Template="{StaticResource ScrollBar.LineButtonTemplate}" />
+
+            <!--  Track  -->
+            <Border
+                Grid.Column="1"
+                Background="{DynamicResource ScrollBar.Brush.Track}"
+                CornerRadius="3">
+                <Track x:Name="PART_Track" IsDirectionReversed="False">
+                    <Track.DecreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageLeftCommand" Template="{StaticResource ScrollBar.PageButtonTemplate}" />
+                    </Track.DecreaseRepeatButton>
+                    <Track.Thumb>
+                        <Thumb
+                            MinWidth="24"
+                            Margin="0,2"
+                            Template="{StaticResource ScrollBar.ThumbTemplate}" />
+                    </Track.Thumb>
+                    <Track.IncreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageRightCommand" Template="{StaticResource ScrollBar.PageButtonTemplate}" />
+                    </Track.IncreaseRepeatButton>
+                </Track>
+            </Border>
+
+            <!--  Line-right (hidden)  -->
+            <RepeatButton
+                Grid.Column="2"
+                Width="0"
+                Command="ScrollBar.LineRightCommand"
+                Template="{StaticResource ScrollBar.LineButtonTemplate}" />
+        </Grid>
+    </ControlTemplate>
+
+    <!--
+        ═══════════════════════════════════════
+        GroupBox — Default
+        ═══════════════════════════════════════
+    -->
+    <Style x:Key="GroupBox.Default" TargetType="GroupBox">
+        <Setter Property="Foreground" Value="{DynamicResource Window.Brush.Foregound}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <Grid SnapsToDevicePixels="True">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!--  Header  -->
+                        <Border
+                            Grid.Row="0"
+                            Padding="10,5"
+                            Background="{DynamicResource Theme.Brush.SurfaceAlt}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1,1,1,0"
+                            CornerRadius="4,4,0,0">
+                            <ContentPresenter
+                                Content="{TemplateBinding Header}"
+                                ContentStringFormat="{TemplateBinding HeaderStringFormat}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                TextElement.FontWeight="SemiBold"
+                                TextElement.Foreground="{DynamicResource Window.Brush.Foregound}" />
+                        </Border>
+
+                        <!--  Content  -->
+                        <Border
+                            Grid.Row="1"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{DynamicResource Theme.Brush.Surface}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1,0,1,1"
+                            CornerRadius="0,0,4,4">
+                            <ContentPresenter />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        ═══════════════════════════════════════
+        TextBox — ReadOnly Block (multiline)
+        ═══════════════════════════════════════
+    -->
+    <Style x:Key="TextBox.ReadOnlyBlock" TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource Theme.Brush.SurfaceAlt}" />
+        <Setter Property="Foreground" Value="{DynamicResource Window.Brush.Foregound}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="CaretBrush" Value="Transparent" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Theme.Brush.Selected}" />
+    </Style>
+
+    <!--
+        ══════════════════════════════════════════════════════
+        Global implicit ScrollBar Style
+        Applies to every ScrollBar in the application.
+        ══════════════════════════════════════════════════════
+    -->
+    <Style TargetType="{x:Type ScrollBar}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Background" Value="{DynamicResource ScrollBar.Brush.Track}" />
+        <Setter Property="Foreground" Value="{DynamicResource ScrollBar.Brush.Thumb}" />
+
+        <!--  Vertical by default  -->
+        <Setter Property="Width" Value="8" />
+        <Setter Property="MinWidth" Value="8" />
+        <Setter Property="Template" Value="{StaticResource ScrollBar.VerticalTemplate}" />
+
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Height" Value="8" />
+                <Setter Property="MinHeight" Value="8" />
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Template" Value="{StaticResource ScrollBar.HorizontalTemplate}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>
