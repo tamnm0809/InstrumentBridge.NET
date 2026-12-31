@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SimSpecRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\Simulations\C++\'))</SimSpecRoot>
+    <SimSpecDll>$(SimSpecRoot)build\x64\$(Configuration)\SimSpec.dll</SimSpecDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(SimSpecDll)" Link="SimSpec.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="CheckSimSpecDll" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(SimSpecDll)')"
+           Text="Missing $(SimSpecDll). Build it first with Visual Studio's MSBuild: MSBuild.exe &quot;$(SimSpecRoot)os-support\SimSpec\SimSpec.sln&quot; /p:Configuration=$(Configuration) /p:Platform=x64" />
+  </Target>
+
+</Project>

@@ -1,0 +1,54 @@
+#ifndef SIMSPEC_TYPEDEF_H
+#define SIMSPEC_TYPEDEF_H
+
+#include <stdint.h>
+
+enum SIMSPEC_ERROR_CODE : int32_t
+{
+	SIMSPEC_SUCCESS								= 0,
+
+	SIMSPEC_ERROR_INIT_FAILED					= -1,
+	SIMSPEC_ERROR_HANDLE_INVALID				= -2,
+	SIMSPEC_ERROR_PARAMS_INVALID				= -3,
+	SIMSPEC_ERROR_FEATURE_NOT_SUPPORTED			= -4,
+	SIMSPEC_ERROR_OUT_OF_RANGE					= -5,
+	SIMSPEC_ERROR_BUFFER_TOO_SMALL				= -6,
+	SIMSPEC_ERROR_NEED_CLOSE_SYSTEM				= -7,
+
+	SIMSPEC_ERROR_IO_TIMEOUT					= -201,
+	SIMSPEC_ERROR_IO_TRANSFERED_FAILED			= -202,
+	SIMSPEC_ERROR_IO_CONNECTION_FAILED			= -203,
+	SIMSPEC_ERROR_IO_INVALID_RESPONSE			= -204,
+
+	SIMSPEC_ERROR_SPECTROMETER_BUSY				= -304,
+	SIMSPEC_ERROR_SPECTROMETER_CANCELED			= -305,
+};
+
+enum TRIGGER_MODE : uint8_t
+{
+	TRIGGER_NORMAL						= 0,
+	TRIGGER_EXTERNAL_LEVEL				= 1,
+	TRIGGER_EXTERNAL_SYNCHRONIZATION	= 2,
+	TRIGGER_EXTERNAL_EDGE				= 3,
+};
+
+typedef struct SIMULATION_OPTION {
+	uint16_t Length;
+	uint8_t Reserved[2];
+	uint32_t Seed;
+	double SignalScale;
+	double ReadNoise;
+	double DriftStep;
+	int32_t HotPixels;
+	int32_t BusyPercent;
+	int32_t DisconnectPercent;
+	int32_t LostFramePercent;
+} SIMULATION_OPTION;
+
+typedef struct SPECTRAL_PEAK {
+	double CenterWavelengthNm;
+	double Amplitude;
+	double StandardDeviationNm;
+} SPECTRAL_PEAK;
+
+#endif
